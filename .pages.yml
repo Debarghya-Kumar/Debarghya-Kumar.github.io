@@ -45,17 +45,26 @@ content:
       - name: blog_cta
         label: Blog Link Label
         type: string
+      - name: blog_cta_url
+        label: Blog Link URL
+        type: string
       - name: projects_heading
         label: Projects Section Title
         type: string
       - name: projects_cta
         label: Projects Link Label
         type: string
+      - name: projects_cta_url
+        label: Projects Link URL
+        type: string
       - name: gallery_heading
         label: Gallery Section Title
         type: string
       - name: gallery_cta
         label: Gallery Link Label
+        type: string
+      - name: gallery_cta_url
+        label: Gallery Link URL
         type: string
       - name: body
         label: Intro Copy
@@ -266,8 +275,14 @@ content:
         label: Tech Stack / Tags
         type: string
         list: true
+      - name: repo_label
+        label: Repository Link Label
+        type: string
       - name: repo_url
         label: Repository URL
+        type: string
+      - name: live_label
+        label: Live Demo Link Label
         type: string
       - name: live_url
         label: Live Demo URL

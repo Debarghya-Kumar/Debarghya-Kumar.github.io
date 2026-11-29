@@ -2,7 +2,7 @@
 layout: base.njk
 ---
 <article class="space-y-12">
-  <header class="mx-auto w-full max-w-[65ch] space-y-4 border-b border-line pb-8">
+  <header class="mx-auto w-full max-w-[36rem] space-y-4 border-b border-line pb-8">
     <p class="text-xs text-muted">
       <a class="inline-flex items-center gap-1.5 hover:text-ink hover:underline decoration-accent underline-offset-4 dark:hover:text-accent" href="/projects/">
         {% feather "arrow-left", "size-3.5" %}
@@ -25,13 +25,13 @@ layout: base.njk
         {% if live_url %}
           <a class="inline-flex items-center gap-1.5 underline decoration-accent underline-offset-4 hover:text-ink dark:hover:text-accent" href="{{ live_url }}">
             {% feather "external-link", "size-3.5" %}
-            <span>Live</span>
+            <span>{{ live_label or "Live" }}</span>
           </a>
         {% endif %}
         {% if repo_url %}
           <a class="inline-flex items-center gap-1.5 underline decoration-accent underline-offset-4 hover:text-ink dark:hover:text-accent" href="{{ repo_url }}">
             {% feather "github", "size-3.5" %}
-            <span>Source</span>
+            <span>{{ repo_label or "Source" }}</span>
           </a>
         {% endif %}
       </div>
@@ -54,7 +54,7 @@ layout: base.njk
     {{ content | safe }}
   </div>
 
-  <footer class="mx-auto w-full max-w-[65ch] border-t border-line pt-8">
+  <footer class="mx-auto w-full max-w-[36rem] border-t border-line pt-8">
     <a class="inline-flex items-center gap-1.5 text-xs text-muted hover:text-ink hover:underline decoration-accent underline-offset-4 dark:hover:text-accent" href="/projects/">
       {% feather "arrow-left", "size-3.5" %}
       <span>All projects</span>

@@ -20,10 +20,13 @@ languages:
   - Shell
 blog_heading: Blog
 blog_cta: All posts
+blog_cta_url: /blog/
 projects_heading: Projects
 projects_cta: All projects
+projects_cta_url: /projects/
 gallery_heading: Gallery
 gallery_cta: View gallery
+gallery_cta_url: /gallery/
 ---
 Hi, I'm Debarghya Kumar. This site is built with Eleventy, Nunjucks, Markdown, Tailwind CSS, and Pages CMS.
 

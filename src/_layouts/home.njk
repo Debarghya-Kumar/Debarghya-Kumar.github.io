@@ -75,7 +75,7 @@ layout: base.njk
     <section class="space-y-6 border-t border-line pt-12">
       <div class="flex items-baseline justify-between gap-4">
         <h2 class="text-xs font-medium uppercase tracking-widest text-muted">{{ blog_heading or "Blog" }}</h2>
-        <a class="inline-flex items-center gap-1 text-xs text-muted underline decoration-accent underline-offset-4 hover:text-ink dark:hover:text-accent" href="/blog/">
+        <a class="inline-flex items-center gap-1 text-xs text-muted underline decoration-accent underline-offset-4 hover:text-ink dark:hover:text-accent" href="{{ blog_cta_url or '/blog/' }}">
           <span>{{ blog_cta or "All posts" }}</span>
           {% feather "arrow-right", "size-3" %}
         </a>
@@ -107,7 +107,7 @@ layout: base.njk
     <section class="space-y-6 border-t border-line pt-12">
       <div class="flex items-baseline justify-between gap-4">
         <h2 class="text-xs font-medium uppercase tracking-widest text-muted">{{ projects_heading or "Projects" }}</h2>
-        <a class="inline-flex items-center gap-1 text-xs text-muted underline decoration-accent underline-offset-4 hover:text-ink dark:hover:text-accent" href="/projects/">
+        <a class="inline-flex items-center gap-1 text-xs text-muted underline decoration-accent underline-offset-4 hover:text-ink dark:hover:text-accent" href="{{ projects_cta_url or '/projects/' }}">
           <span>{{ projects_cta or "All projects" }}</span>
           {% feather "arrow-right", "size-3" %}
         </a>
@@ -145,7 +145,7 @@ layout: base.njk
     <section class="space-y-6 border-t border-line pt-12">
       <div class="flex items-baseline justify-between gap-4">
         <h2 class="text-xs font-medium uppercase tracking-widest text-muted">{{ gallery_heading or "Gallery" }}</h2>
-        <a class="inline-flex items-center gap-1 text-xs text-muted underline decoration-accent underline-offset-4 hover:text-ink dark:hover:text-accent" href="/gallery/">
+        <a class="inline-flex items-center gap-1 text-xs text-muted underline decoration-accent underline-offset-4 hover:text-ink dark:hover:text-accent" href="{{ gallery_cta_url or '/gallery/' }}">
           <span>{{ gallery_cta or "View gallery" }}</span>
           {% feather "arrow-right", "size-3" %}
         </a>

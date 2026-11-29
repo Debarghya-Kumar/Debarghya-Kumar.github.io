@@ -228,3 +228,57 @@ if (galleryContainers.length) {
     lightbox.init();
   });
 }
+
+// Copy button for code blocks
+const copyTimers = new WeakMap();
+
+const writeClipboardText = async (text) => {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.setAttribute("readonly", "");
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.appendChild(textarea);
+  textarea.select();
+  const ok = document.execCommand("copy");
+  textarea.remove();
+  if (!ok) {
+    throw new Error("Copy command failed");
+  }
+};
+
+document.addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-code-copy]");
+  if (!button) return;
+
+  const pre = button.closest(".code-block")?.querySelector("pre");
+  const code = pre?.textContent ?? "";
+  if (!code) return;
+
+  try {
+    await writeClipboardText(code);
+    button.dataset.copied = "true";
+    button.setAttribute("aria-label", "Copied");
+    button.setAttribute("title", "Copied");
+
+    const prevTimer = copyTimers.get(button);
+    if (prevTimer) {
+      clearTimeout(prevTimer);
+    }
+
+    const timer = window.setTimeout(() => {
+      delete button.dataset.copied;
+      button.setAttribute("aria-label", "Copy code");
+      button.setAttribute("title", "Copy code");
+      copyTimers.delete(button);
+    }, 1800);
+    copyTimers.set(button, timer);
+  } catch {
+    // Ignore clipboard rejection in restricted contexts
+  }
+});
