@@ -2,11 +2,11 @@
 layout: base.njk
 ---
 <article class="space-y-12" data-pswp-gallery>
-  <header class="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-    <h1 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{{ title }}</h1>
+  <header class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+    <h1 class="shrink-0 text-2xl font-semibold leading-none tracking-tight text-ink sm:text-3xl">{{ title }}</h1>
     {% set headerSummary = summary or description %}
     {% if headerSummary %}
-      <p class="max-w-md text-sm text-muted sm:text-end">{{ headerSummary }}</p>
+      <p class="min-w-0 text-sm leading-snug text-muted sm:text-end">{{ headerSummary }}</p>
     {% endif %}
   </header>
 

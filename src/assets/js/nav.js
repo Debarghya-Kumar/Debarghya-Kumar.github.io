@@ -347,7 +347,7 @@ const waitForImage = (img) => {
   });
 };
 
-const finishReveal = () => {
+const finishReveal = (instant = false) => {
   const root = document.documentElement;
   if (window.__siteRevealFallback) {
     clearTimeout(window.__siteRevealFallback);
@@ -355,23 +355,39 @@ const finishReveal = () => {
   if (measureNav) {
     measureNav();
   }
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      root.classList.remove("is-loading");
-      const preloader = document.querySelector("[data-site-preloader]");
-      if (preloader) {
-        const hide = () => {
-          preloader.hidden = true;
-        };
-        preloader.addEventListener("transitionend", hide, { once: true });
-        window.setTimeout(hide, 350);
+  const applyReveal = () => {
+    root.classList.remove("is-loading");
+    const preloader = document.querySelector("[data-site-preloader]");
+    if (preloader) {
+      if (instant || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        preloader.hidden = true;
+        return;
       }
-    });
+      const hide = () => {
+        preloader.hidden = true;
+      };
+      preloader.addEventListener("transitionend", hide, { once: true });
+      window.setTimeout(hide, 250);
+    }
+  };
+
+  if (instant) {
+    applyReveal();
+    return;
+  }
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(applyReveal);
   });
 };
 
 const revealAfterFullLoad = async () => {
   if (!document.documentElement.classList.contains("is-loading")) return;
+
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const minLoaderBeat = prefersReduced
+    ? Promise.resolve()
+    : new Promise((resolve) => window.setTimeout(resolve, 320));
 
   const waitForWindowLoad =
     document.readyState === "complete"
@@ -380,10 +396,13 @@ const revealAfterFullLoad = async () => {
 
   const waitForFonts = () => (document.fonts?.ready ? document.fonts.ready.catch(() => {}) : Promise.resolve());
   const imagesReady = Promise.all(Array.from(document.querySelectorAll("img"), waitForImage));
-  const timeout = new Promise((resolve) => window.setTimeout(resolve, 2200));
+  const timeout = new Promise((resolve) => window.setTimeout(resolve, 8000));
 
   await Promise.race([
-    waitForWindowLoad.then(() => Promise.all([waitForFonts(), imagesReady])),
+    Promise.all([
+      minLoaderBeat,
+      waitForWindowLoad.then(() => Promise.all([waitForFonts(), imagesReady])),
+    ]),
     timeout,
   ]);
 
@@ -394,7 +413,7 @@ revealAfterFullLoad();
 
 window.addEventListener("pageshow", (event) => {
   if (event.persisted) {
-    finishReveal();
+    finishReveal(true);
   }
 });
 
