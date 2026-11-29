@@ -7,111 +7,59 @@
       name="description"
       content="Portfolio of Debarghya Kumar — software engineer."
     />
+    <meta name="theme-color" content="#f5f5f2" />
+    <meta name="color-scheme" content="light dark" />
     <title>Debarghya Kumar — Portfolio</title>
     <link rel="stylesheet" href="styles.css" />
+    <script>
+      (() => {
+        const savedTheme = localStorage.getItem("theme");
+        const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (savedTheme === "dark" || (!savedTheme && systemDark)) {
+          document.documentElement.dataset.theme = "dark";
+        }
+      })();
+    </script>
   </head>
   <body>
-    <div class="noise" aria-hidden="true"></div>
-
     <header class="site-header">
       <a class="brand" href="#" aria-label="Debarghya Kumar, home">
-        <span class="brand-mark">DK</span>
         <span class="brand-name">Debarghya Kumar</span>
       </a>
-      <a class="contact-link" href="mailto:hello@debarghya.me">
-        <span>Get in touch</span>
-        <svg viewBox="0 0 16 16" aria-hidden="true">
-          <path d="M3 8h9M8.5 3.5 13 8l-4.5 4.5" />
-        </svg>
-      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="mailto:hello@debarghya.me">Contact</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode">
+          <span class="theme-toggle__light" aria-hidden="true">Light</span>
+          <span class="theme-toggle__dark" aria-hidden="true">Dark</span>
+        </button>
+      </nav>
     </header>
 
     <main>
       <section class="hero" aria-labelledby="hero-title">
-        <div class="status-pill">
-          <span class="status-dot" aria-hidden="true"></span>
-          Portfolio in progress
-        </div>
-
         <h1 id="hero-title">
-          Building thoughtful
-          <span>digital experiences.</span>
+          Hi, I’m Debarghya.
         </h1>
-
         <p class="hero-copy">
-          I’m a software engineer focused on creating reliable, accessible
-          products that feel simple to use.
+          A Student, Photographer and a Web Developer
         </p>
-
-        <div class="hero-actions">
-          <a class="primary-button" href="#work">
-            View selected work
-            <svg viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" />
-            </svg>
-          </a>
-          <a class="text-button" href="mailto:hello@debarghya.me">
-            Say hello
-          </a>
+        <div class="under-construction" role="status" aria-label="Portfolio under construction">
+          <div class="cone cone--left" aria-hidden="true">
+            <span class="cone-stripe"></span>
+          </div>
+          <div class="barricade" aria-hidden="true">
+            <div class="barricade-board">
+              <span>SITE UNDER CONSTRUCTION</span>
+            </div>
+            <span class="barricade-leg barricade-leg--left"></span>
+            <span class="barricade-leg barricade-leg--right"></span>
+          </div>
+          <div class="cone cone--right" aria-hidden="true">
+            <span class="cone-stripe"></span>
+          </div>
         </div>
       </section>
 
-      <section class="work" id="work" aria-labelledby="work-title">
-        <div class="section-heading">
-          <p>Selected work</p>
-          <h2 id="work-title">A few things I’m working on.</h2>
-        </div>
-
-        <div class="project-grid">
-          <article class="project-card project-card--lime">
-            <div class="card-top">
-              <span>01 / Platform</span>
-              <span class="coming-soon">Coming soon</span>
-            </div>
-            <div class="project-art art-orbit" aria-hidden="true">
-              <div class="orbit orbit--one"></div>
-              <div class="orbit orbit--two"></div>
-              <div class="orbit-core"></div>
-            </div>
-            <div class="card-bottom">
-              <h3>Developer platform</h3>
-              <p>Tools that help teams ship with confidence.</p>
-            </div>
-          </article>
-
-          <article class="project-card project-card--violet">
-            <div class="card-top">
-              <span>02 / Experience</span>
-              <span class="coming-soon">Coming soon</span>
-            </div>
-            <div class="project-art art-waves" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span>
-            </div>
-            <div class="card-bottom">
-              <h3>Data experience</h3>
-              <p>Turning complex information into clear decisions.</p>
-            </div>
-          </article>
-
-          <article class="project-card project-card--coral">
-            <div class="card-top">
-              <span>03 / Product</span>
-              <span class="coming-soon">Coming soon</span>
-            </div>
-            <div class="project-art art-stack" aria-hidden="true">
-              <div class="stack-card stack-card--back"></div>
-              <div class="stack-card stack-card--middle"></div>
-              <div class="stack-card stack-card--front">
-                <span></span><span></span><span></span>
-              </div>
-            </div>
-            <div class="card-bottom">
-              <h3>Product concept</h3>
-              <p>A focused workflow for modern teams.</p>
-            </div>
-          </article>
-        </div>
-      </section>
     </main>
 
     <footer class="site-footer">
@@ -122,6 +70,43 @@
       </div>
     </footer>
 
-    <script src="script.js"></script>
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      const themeToggle = document.querySelector(".theme-toggle");
+      const themeColor = document.querySelector('meta[name="theme-color"]');
+
+      function updateTheme(theme) {
+        const isDark = theme === "dark";
+        themeToggle.setAttribute(
+          "aria-label",
+          isDark ? "Switch to light mode" : "Switch to dark mode",
+        );
+        themeColor.setAttribute("content", isDark ? "#171717" : "#f5f5f2");
+      }
+
+      const savedTheme = localStorage.getItem("theme");
+      updateTheme(
+        document.documentElement.dataset.theme ||
+          savedTheme ||
+          (window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "dark"
+            : "light"),
+      );
+
+      themeToggle.addEventListener("click", () => {
+        const isDark = document.documentElement.dataset.theme === "dark";
+        const nextTheme = isDark ? "light" : "dark";
+
+        if (nextTheme === "dark") {
+          document.documentElement.dataset.theme = "dark";
+        } else {
+          delete document.documentElement.dataset.theme;
+        }
+
+        localStorage.setItem("theme", nextTheme);
+        updateTheme(nextTheme);
+      });
+    </script>
   </body>
 </html>
