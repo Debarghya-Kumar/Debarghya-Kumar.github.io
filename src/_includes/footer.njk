@@ -1,0 +1,23 @@
+<footer class="border-t border-line py-8 text-xs text-muted">
+  <div class="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
+    <p class="text-ink">{{ site.author }}</p>
+    {% if site.socials and site.socials.length %}
+      <ul class="flex flex-wrap items-center gap-2">
+        {% for social in site.socials %}
+          {% if social.url %}
+            <li>
+              <a
+                class="inline-flex items-center justify-center rounded-[2px] p-1.5 text-muted transition-colors hover:text-ink dark:hover:text-accent"
+                href="{{ social.url }}"
+                aria-label="{{ social.label }}"
+                {% if social.url.startsWith("http") %}target="_blank" rel="noopener noreferrer"{% endif %}
+              >
+                {% if social.icon %}{% feather social.icon, "size-4", true %}{% endif %}
+              </a>
+            </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</footer>

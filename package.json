@@ -1,0 +1,36 @@
+{
+  "name": "debarghya-kumar.github.io",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Debarghya-Kumar/Debarghya-Kumar.github.io.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Debarghya-Kumar/Debarghya-Kumar.github.io/issues"
+  },
+  "homepage": "https://github.com/Debarghya-Kumar/Debarghya-Kumar.github.io#readme",
+  "dependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy-img": "^7.1.1",
+    "@11ty/eleventy-navigation": "^1.0.5",
+    "@11ty/eleventy-plugin-rss": "^3.1.0",
+    "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
+    "@11ty/eleventy-plugin-vite": "^8.0.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "feather-icons": "^4.29.2",
+    "gsap": "^3.15.1",
+    "photoswipe": "^5.4.4",
+    "tailwindcss": "^4.3.5"
+  }
+}

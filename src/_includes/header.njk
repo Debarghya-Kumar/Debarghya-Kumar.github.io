@@ -1,0 +1,78 @@
+<header class="site-header border-b border-line">
+  <div class="header-inner mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-6 sm:px-6">
+    <a class="site-logo inline-flex items-center gap-2 text-sm font-semibold tracking-tight text-ink transition-colors dark:hover:text-accent" href="/">
+      <span class="size-2 rounded-[1px] bg-accent" aria-hidden="true"></span>
+      <span>{{ site.title }}</span>
+    </a>
+
+    <div class="header-actions flex items-center gap-3">
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button inline-flex items-center gap-2 rounded-[2px] border border-line-strong px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:border-accent"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          {% feather "menu", "size-3.5" %}
+          <span>Menu</span>
+        </button>
+
+        <div
+          id="site-menu"
+          class="site-menu bg-canvas/95 backdrop-blur-md"
+          popover="auto"
+        >
+          <div class="menu-topbar flex items-center justify-between gap-4">
+            <button
+              type="button"
+              data-theme-toggle
+              class="theme-toggle inline-flex items-center gap-2 rounded-[2px] border border-line-strong px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:border-accent"
+              aria-label="Toggle color theme"
+            >
+              {% feather "sun", "icon-sun size-3.5 text-accent" %}
+              {% feather "moon", "icon-moon size-3.5" %}
+              <span class="theme-label-light">Light</span>
+              <span class="theme-label-dark">Dark</span>
+            </button>
+
+            <button
+              class="menu-close inline-flex items-center gap-2 rounded-[2px] border border-line-strong px-2.5 py-1 text-xs font-medium text-ink transition-colors hover:border-accent"
+              type="button"
+              popovertarget="site-menu"
+              popovertargetaction="hide"
+            >
+              {% feather "x", "size-3.5" %}
+              <span>Close</span>
+            </button>
+          </div>
+
+          <ul class="site-menu-list">
+            {% for item in site.nav %}
+              {% set isCurrent = page.url == item.url or (item.url != "/" and page.url and page.url.startsWith(item.url)) %}
+              <li style="--i: {{ loop.index0 }}">
+                <a
+                  href="{{ item.url }}"
+                  {% if isCurrent %}aria-current="page"{% endif %}
+                  class="site-nav-link rounded-[2px] transition-colors {% if isCurrent %}bg-accent text-accent-ink underline decoration-2 underline-offset-4{% else %}text-muted hover:text-ink dark:hover:text-accent{% endif %}"
+                >
+                  {{ item.label }}
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </nav>
+
+      <button
+        type="button"
+        data-theme-toggle
+        class="theme-toggle inline-flex items-center justify-center rounded-[2px] border border-line-strong p-1.5 text-ink transition-colors hover:border-accent"
+        aria-label="Toggle color theme"
+      >
+        {% feather "sun", "icon-sun size-3.5 text-accent" %}
+        {% feather "moon", "icon-moon size-3.5" %}
+      </button>
+    </div>
+  </div>
+</header>

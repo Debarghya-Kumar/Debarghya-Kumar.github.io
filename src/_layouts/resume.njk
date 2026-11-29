@@ -1,0 +1,64 @@
+---
+layout: base.njk
+---
+<article class="space-y-12" data-pswp-gallery>
+  <header class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+    <h1 class="shrink-0 text-2xl font-semibold leading-none tracking-tight text-ink sm:text-3xl">{{ title }}</h1>
+    {% set headerSummary = summary or description %}
+    {% if headerSummary %}
+      <p class="min-w-0 text-sm leading-snug text-muted sm:text-end">{{ headerSummary }}</p>
+    {% endif %}
+  </header>
+
+  {% if experience and experience.length %}
+    <section class="space-y-5 border-t border-line pt-8">
+      <h2 class="text-xs font-medium uppercase tracking-widest text-muted">{{ experience_heading or "Experience" }}</h2>
+      <ul class="space-y-6">
+        {% for item in experience %}
+          <li class="space-y-1.5 border-l-2 border-accent pl-4">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 class="text-sm font-semibold text-ink">{{ item.role }} &middot; {{ item.company }}</h3>
+              <span class="text-xs text-muted">{{ item.period }}</span>
+            </div>
+            {% if item.highlights %}
+              <p class="text-xs leading-relaxed text-muted">{{ item.highlights }}</p>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  {% if education and education.length %}
+    <section class="space-y-4 border-t border-line pt-8">
+      <h2 class="text-xs font-medium uppercase tracking-widest text-muted">{{ education_heading or "Education" }}</h2>
+      <ul class="space-y-4">
+        {% for item in education %}
+          <li class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="text-sm font-medium text-ink">{{ item.degree }} &middot; {{ item.school }}</h3>
+            {% if item.period %}
+              <span class="text-xs text-muted">{{ item.period }}</span>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  {% if skills and skills.length %}
+    <section class="space-y-3 border-t border-line pt-8">
+      <h2 class="text-xs font-medium uppercase tracking-widest text-muted">{{ skills_heading or "Skills" }}</h2>
+      <ul class="flex flex-wrap gap-2">
+        {% for skill in skills %}
+          <li class="rounded-[2px] border border-line bg-surface px-2.5 py-1 text-xs text-ink">{{ skill }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
+
+  {% if content %}
+    <div class="prose-content border-t border-line pt-8 text-ink/90">
+      {{ content | safe }}
+    </div>
+  {% endif %}
+</article>

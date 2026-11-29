@@ -1,0 +1,81 @@
+---
+layout: base.njk
+---
+{% set postBg = bg_image or cover_image %}
+{% if postBg %}
+  <div
+    class="post-scroll-backdrop pointer-events-none fixed inset-x-0 top-0 -z-10 h-[28dvh] select-none overflow-hidden"
+    data-post-backdrop
+    aria-hidden="true"
+  >
+    <img
+      src="{{ postBg }}"
+      alt=""
+      loading="lazy"
+      decoding="async"
+      sizes="100vw"
+      class="opacity-25 dark:opacity-20"
+    >
+  </div>
+{% endif %}
+
+<article class="space-y-12" data-pswp-gallery>
+  <header class="mx-auto w-full max-w-[36rem] space-y-4 border-b border-line pb-8">
+    <nav aria-label="Breadcrumb" class="text-xs text-muted">
+      <ol class="flex flex-wrap items-center gap-1.5">
+        <li><a class="hover:text-ink hover:underline decoration-accent underline-offset-4 dark:hover:text-accent" href="/">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li><a class="hover:text-ink hover:underline decoration-accent underline-offset-4 dark:hover:text-accent" href="/blog/">Blog</a></li>
+      </ol>
+    </nav>
+    <h1 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{{ title }}</h1>
+    {% if description %}
+      <p class="max-w-2xl text-sm leading-relaxed text-muted">{{ description }}</p>
+    {% endif %}
+    <div class="flex flex-wrap items-center gap-4 pt-1">
+      {% if date %}
+        <time class="text-xs text-muted" datetime="{{ date | htmlDateString }}">
+          {{ date | readableDate }}
+        </time>
+      {% endif %}
+      {% if tags and tags.length %}
+        <ul class="flex flex-wrap gap-2">
+          {% for tag in tags %}
+            <li class="rounded-[2px] border border-line bg-surface px-2 py-0.5 text-[11px] text-ink">{{ tag }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    </div>
+  </header>
+
+  {% if cover_image %}
+    <div class="py-2" data-post-hero-image>
+      <a
+        href="{{ cover_image }}"
+        data-cropped="true"
+        {% if cover_image_alt %}data-pswp-caption="{{ cover_image_alt }}"{% endif %}
+        class="gallery-link block overflow-hidden rounded-[2px] border border-line-strong cursor-zoom-in"
+        aria-label="Open {{ cover_image_alt or title }} in lightbox"
+      >
+        <img
+          src="{{ cover_image }}"
+          alt="{{ cover_image_alt or title }}"
+          class="max-h-[400px] w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:scale-[1.01]"
+          loading="eager"
+          fetchpriority="high"
+        >
+      </a>
+    </div>
+  {% endif %}
+
+  <div class="prose-content prose-justified text-ink/90">
+    {{ content | safe }}
+  </div>
+
+  <footer class="mx-auto w-full max-w-[36rem] border-t border-line pt-8">
+    <a class="inline-flex items-center gap-1.5 text-xs text-muted hover:text-ink hover:underline decoration-accent underline-offset-4 dark:hover:text-accent" href="/blog/">
+      {% feather "arrow-left", "size-3.5" %}
+      <span>All posts</span>
+    </a>
+  </footer>
+</article>

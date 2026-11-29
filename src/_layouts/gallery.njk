@@ -1,0 +1,54 @@
+---
+layout: base.njk
+---
+<section class="space-y-10">
+  <header class="space-y-4 border-b border-line pb-8">
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+      <h1 class="shrink-0 text-2xl font-semibold leading-none tracking-tight text-ink sm:text-3xl">{{ title }}</h1>
+      {% if description %}
+        <p class="min-w-0 text-sm leading-snug text-muted sm:text-end">{{ description }}</p>
+      {% endif %}
+    </div>
+    {% if content %}
+      <div class="prose-content text-ink/90" data-pswp-gallery>
+        {{ content | safe }}
+      </div>
+    {% endif %}
+  </header>
+
+  {% set displayItems = galleryItems or items %}
+  {% if displayItems and displayItems.length %}
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3" data-pswp-gallery>
+      {% for item in displayItems %}
+        {% if item.image %}
+          <figure class="space-y-2">
+            <div class="gallery-frame aspect-square overflow-hidden rounded-[2px] border border-line bg-surface">
+              <a
+                href="{{ item.image }}"
+                data-cropped="true"
+                class="gallery-link block size-full cursor-zoom-in"
+                aria-label="Open {{ item.alt or item.caption or title }} in lightbox"
+              >
+                <img
+                  src="{{ item.image }}"
+                  alt="{{ item.alt or item.caption or title }}"
+                  sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 240px"
+                  class="motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:scale-[1.03]"
+                >
+              </a>
+            </div>
+            {% if item.caption %}
+              <figcaption class="text-xs text-muted">
+                {{ item.caption }}
+              </figcaption>
+            {% endif %}
+          </figure>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    {% include "pagination.njk" %}
+  {% else %}
+    <p class="text-muted">{{ empty_text or "No pictures added yet." }}</p>
+  {% endif %}
+</section>

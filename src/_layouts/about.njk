@@ -1,0 +1,36 @@
+---
+layout: base.njk
+---
+<article class="space-y-8" data-pswp-gallery>
+  <header class="flex flex-col gap-2 border-b border-line pb-8 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+    <h1 class="shrink-0 text-2xl font-semibold leading-none tracking-tight text-ink sm:text-3xl">{{ title }}</h1>
+    {% if description %}
+      <p class="min-w-0 text-sm leading-snug text-muted sm:text-end">{{ description }}</p>
+    {% endif %}
+  </header>
+
+  {% if avatar %}
+    <div class="gallery-frame size-28 overflow-hidden rounded-[2px] border border-line-strong bg-surface">
+      <a
+        href="{{ avatar }}"
+        data-cropped="true"
+        {% if avatar_alt %}data-pswp-caption="{{ avatar_alt }}"{% endif %}
+        class="gallery-link block size-full cursor-zoom-in"
+        aria-label="Open {{ avatar_alt or site.author }} in lightbox"
+      >
+        <img
+          src="{{ avatar }}"
+          alt="{{ avatar_alt or site.author }}"
+          class="motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:scale-[1.03]"
+          sizes="112px"
+          loading="eager"
+          fetchpriority="high"
+        >
+      </a>
+    </div>
+  {% endif %}
+
+  <div class="prose-content text-ink/90">
+    {{ content | safe }}
+  </div>
+</article>
