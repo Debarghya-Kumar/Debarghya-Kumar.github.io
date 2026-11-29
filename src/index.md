@@ -1,6 +1,6 @@
 ---
 title: Welcome
-subtitle: Software Engineer & Builder
+subtitle: Software Engineer & Photographer
 description: Personal website, projects, resume, and blog of Debarghya Kumar.
 hero_image: /uploads/WhatsApp Image 2026-11-29 at 22.48.20.jpeg
 hero_image_alt: Minimalist architectural surface from Unsplash
