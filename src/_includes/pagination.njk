@@ -1,0 +1,42 @@
+{% if pagination and pagination.pages and pagination.pages.length > 1 %}
+  <nav aria-label="Pagination" class="flex items-center justify-between gap-4 border-t border-line pt-8 text-xs">
+    <div>
+      {% if pagination.href.previous %}
+        <a
+          href="{{ pagination.href.previous }}"
+          class="inline-flex items-center gap-1.5 text-muted hover:text-ink hover:underline decoration-accent underline-offset-4 dark:hover:text-accent"
+        >
+          {% feather "arrow-left", "size-3.5" %}
+          <span>Previous</span>
+        </a>
+      {% endif %}
+    </div>
+
+    <ol class="flex flex-wrap items-center gap-1.5">
+      {% for pageEntry in pagination.pages %}
+        {% set pageHref = pagination.hrefs[loop.index0] %}
+        <li>
+          <a
+            href="{{ pageHref }}"
+            {% if page.url == pageHref %}aria-current="page"{% endif %}
+            class="inline-flex size-7 items-center justify-center rounded-[2px] border text-xs transition-colors {% if page.url == pageHref %}border-accent bg-accent font-medium text-accent-ink{% else %}border-line text-muted hover:border-line-strong hover:text-ink dark:hover:text-accent{% endif %}"
+          >
+            {{ loop.index }}
+          </a>
+        </li>
+      {% endfor %}
+    </ol>
+
+    <div>
+      {% if pagination.href.next %}
+        <a
+          href="{{ pagination.href.next }}"
+          class="inline-flex items-center gap-1.5 text-muted hover:text-ink hover:underline decoration-accent underline-offset-4 dark:hover:text-accent"
+        >
+          <span>Next</span>
+          {% feather "arrow-right", "size-3.5" %}
+        </a>
+      {% endif %}
+    </div>
+  </nav>
+{% endif %}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    (function () {
+      var stored = null;
+      try {
+        stored = localStorage.getItem("color-scheme");
+      } catch (e) {}
+      var meta = document.querySelector('meta[name="color-scheme"]');
+      if (stored === "light" || stored === "dark") {
+        meta.content = stored;
+      }
+      var isDark = stored === "dark" || (stored !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.classList.toggle("dark", isDark);
+    })();
+  </script>
+  <title>{% if title %}{{ title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <script type="module" src="/assets/js/nav.js"></script>
+</head>
+<body class="relative min-h-dvh bg-canvas font-mono text-sm text-ink antialiased flex flex-col">
+  {% include "header.njk" %}
+
+  <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-14 sm:px-6 sm:py-20">
+    {{ content | safe }}
+  </main>
+
+  {% include "footer.njk" %}
+</body>
+</html>

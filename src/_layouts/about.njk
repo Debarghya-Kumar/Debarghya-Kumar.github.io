@@ -1,0 +1,20 @@
+---
+layout: base.njk
+---
+<article class="space-y-8">
+  <h1 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{{ title }}</h1>
+
+  {% if avatar %}
+    <img
+      src="{{ avatar }}"
+      alt="{{ avatar_alt or site.author }}"
+      class="size-28 rounded-[2px] border border-line-strong object-cover"
+      loading="eager"
+      fetchpriority="high"
+    >
+  {% endif %}
+
+  <div class="prose-content text-ink/90">
+    {{ content | safe }}
+  </div>
+</article>

@@ -1,0 +1,385 @@
+media:
+  input: src/uploads
+  output: /uploads
+  extensions: [png, jpg, jpeg, webp, avif, gif, svg]
+
+content:
+  - name: home
+    label: Home
+    type: file
+    path: src/index.md
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Page Title
+        type: string
+        required: true
+      - name: subtitle
+        label: Subtitle / Role
+        type: string
+      - name: description
+        label: Meta Description
+        type: text
+      - name: hero_image
+        label: Hero Image
+        type: image
+      - name: hero_image_alt
+        label: Hero Image Alt Text
+        type: string
+      - name: cta_label
+        label: Primary CTA Label
+        type: string
+      - name: cta_url
+        label: Primary CTA URL
+        type: string
+      - name: languages_heading
+        label: Languages Section Title
+        type: string
+      - name: languages
+        label: Programming Languages (Marquee)
+        type: string
+        list: true
+      - name: blog_heading
+        label: Blog Section Title
+        type: string
+      - name: blog_cta
+        label: Blog Link Label
+        type: string
+      - name: projects_heading
+        label: Projects Section Title
+        type: string
+      - name: projects_cta
+        label: Projects Link Label
+        type: string
+      - name: gallery_heading
+        label: Gallery Section Title
+        type: string
+      - name: gallery_cta
+        label: Gallery Link Label
+        type: string
+      - name: body
+        label: Intro Copy
+        type: rich-text
+
+  - name: about
+    label: About
+    type: file
+    path: src/about.md
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Meta Description
+        type: text
+      - name: avatar
+        label: Portrait Image
+        type: image
+      - name: avatar_alt
+        label: Portrait Alt Text
+        type: string
+      - name: body
+        label: Bio & Content
+        type: rich-text
+
+  - name: resume
+    label: Resume
+    type: file
+    path: src/resume.md
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Meta Description
+        type: text
+      - name: summary
+        label: Summary
+        type: text
+      - name: experience_heading
+        label: Experience Heading
+        type: string
+      - name: experience
+        label: Experience
+        type: object
+        list: true
+        fields:
+          - name: role
+            label: Role
+            type: string
+            required: true
+          - name: company
+            label: Company
+            type: string
+            required: true
+          - name: period
+            label: Period
+            type: string
+            required: true
+          - name: highlights
+            label: Highlights
+            type: text
+      - name: education_heading
+        label: Education Heading
+        type: string
+      - name: education
+        label: Education
+        type: object
+        list: true
+        fields:
+          - name: degree
+            label: Degree
+            type: string
+            required: true
+          - name: school
+            label: Institution
+            type: string
+            required: true
+          - name: period
+            label: Period
+            type: string
+      - name: skills_heading
+        label: Skills Heading
+        type: string
+      - name: skills
+        label: Skills
+        type: string
+        list: true
+      - name: body
+        label: Additional Notes
+        type: rich-text
+
+  - name: projects_page
+    label: Projects Page
+    type: file
+    path: src/projects.md
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Page Title
+        type: string
+        required: true
+      - name: description
+        label: Subtitle / Description
+        type: text
+      - name: empty_text
+        label: Empty State Text
+        type: string
+      - name: body
+        label: Intro Content
+        type: rich-text
+
+  - name: gallery
+    label: Gallery Page
+    type: file
+    path: src/gallery.md
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Page Title
+        type: string
+        required: true
+      - name: description
+        label: Subtitle / Description
+        type: text
+      - name: empty_text
+        label: Empty State Text
+        type: string
+      - name: items
+        label: Gallery Images
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Image
+            type: image
+            required: true
+          - name: alt
+            label: Alt Text
+            type: string
+            required: true
+          - name: caption
+            label: Caption
+            type: string
+      - name: body
+        label: Intro / Notes
+        type: rich-text
+
+  - name: blog_page
+    label: Blog Page
+    type: file
+    path: src/blog.md
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Page Title
+        type: string
+        required: true
+      - name: description
+        label: Subtitle / Description
+        type: text
+      - name: empty_text
+        label: Empty State Text
+        type: string
+      - name: body
+        label: Intro Content
+        type: rich-text
+
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/content/projects
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    view:
+      fields: [title, date, featured]
+      primary: title
+      sort: date
+      order: desc
+    fields:
+      - name: title
+        label: Project Title
+        type: string
+        required: true
+      - name: description
+        label: Summary
+        type: text
+        required: true
+      - name: date
+        label: Date
+        type: date
+      - name: featured
+        label: Featured
+        type: boolean
+        default: false
+      - name: image
+        label: Cover Image
+        type: image
+      - name: image_alt
+        label: Cover Image Alt Text
+        type: string
+      - name: tags
+        label: Tech Stack / Tags
+        type: string
+        list: true
+      - name: repo_url
+        label: Repository URL
+        type: string
+      - name: live_url
+        label: Live Demo URL
+        type: string
+      - name: body
+        label: Case Study / Details
+        type: rich-text
+
+  - name: blog
+    label: Blog Posts
+    type: collection
+    path: src/content/blog
+    format: yaml-frontmatter
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, draft]
+      primary: title
+      sort: date
+      order: desc
+    fields:
+      - name: title
+        label: Post Title
+        type: string
+        required: true
+      - name: description
+        label: Excerpt
+        type: text
+      - name: date
+        label: Publish Date
+        type: date
+        required: true
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+      - name: cover_image
+        label: Cover Image
+        type: image
+      - name: cover_image_alt
+        label: Cover Image Alt Text
+        type: string
+      - name: bg_image
+        label: Scroll Background Image Override
+        type: image
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: body
+        label: Content
+        type: rich-text
+
+  - name: site
+    label: Site Settings
+    type: file
+    path: src/_data/site.json
+    format: json
+    fields:
+      - name: title
+        label: Site Name
+        type: string
+        required: true
+      - name: author
+        label: Author Name
+        type: string
+        required: true
+      - name: description
+        label: Default Site Description
+        type: text
+      - name: url
+        label: Site URL
+        type: string
+      - name: nav
+        label: Navigation Links
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Label
+            type: string
+            required: true
+          - name: url
+            label: URL
+            type: string
+            required: true
+      - name: socials
+        label: Social Links
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Label
+            type: string
+            required: true
+          - name: url
+            label: URL
+            type: string
+            required: true
+          - name: icon
+            label: Feather Icon
+            type: select
+            options:
+              values:
+                - github
+                - linkedin
+                - twitter
+                - instagram
+                - youtube
+                - dribbble
+                - codepen
+                - gitlab
+                - twitch
+                - globe
+                - mail
+                - rss

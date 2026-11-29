@@ -1,0 +1,23 @@
+{
+  "title": "Debarghya Kumar",
+  "author": "Debarghya Kumar",
+  "description": "Personal website, projects, resume, and writing by Debarghya Kumar.",
+  "url": "https://debarghya.me",
+  "socials": [
+    { "label": "GitHub", "url": "https://github.com/Debarghya-Kumar", "icon": "github" },
+    { "label": "LinkedIn", "url": "https://linkedin.com", "icon": "linkedin" },
+    { "label": "X / Twitter", "url": "https://x.com", "icon": "twitter" },
+    { "label": "Instagram", "url": "https://instagram.com", "icon": "instagram" },
+    { "label": "YouTube", "url": "https://youtube.com", "icon": "youtube" },
+    { "label": "CodePen", "url": "https://codepen.io", "icon": "codepen" },
+    { "label": "Email", "url": "mailto:hello@debarghya.me", "icon": "mail" }
+  ],
+  "nav": [
+    { "label": "Home", "url": "/" },
+    { "label": "About", "url": "/about/" },
+    { "label": "Resume", "url": "/resume/" },
+    { "label": "Projects", "url": "/projects/" },
+    { "label": "Gallery", "url": "/gallery/" },
+    { "label": "Blog", "url": "/blog/" }
+  ]
+}

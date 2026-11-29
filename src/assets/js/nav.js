@@ -1,0 +1,230 @@
+// Responsive single-tree navigation
+const header = document.querySelector(".site-header");
+const inner = header?.querySelector(".header-inner");
+const menu = header?.querySelector("#site-menu");
+const menuList = header?.querySelector(".site-menu-list");
+
+if (header && inner && menu && menuList) {
+  let isWide = false;
+  let lastCollapsedWidth = 0;
+
+  const measure = () => {
+    const headerWidth = header.getBoundingClientRect().width;
+    if (!isWide && headerWidth <= lastCollapsedWidth) {
+      return;
+    }
+
+    const wasOpen = menu.matches(":popover-open");
+    header.classList.add("is-measuring", "is-wide");
+    menu.removeAttribute("popover");
+
+    const fits = inner.scrollWidth <= inner.clientWidth;
+
+    if (fits) {
+      isWide = true;
+    } else {
+      isWide = false;
+      lastCollapsedWidth = headerWidth;
+      header.classList.remove("is-wide");
+      menu.setAttribute("popover", "auto");
+      if (wasOpen) {
+        menu.showPopover?.();
+      }
+    }
+
+    requestAnimationFrame(() => {
+      header.classList.remove("is-measuring");
+    });
+  };
+
+  const ro = new ResizeObserver(measure);
+  ro.observe(header);
+  ro.observe(menuList);
+  measure();
+
+  menu.addEventListener("beforetoggle", (event) => {
+    if (event.newState !== "open") return;
+    const trigger = header.querySelector(".menu-button");
+    if (!trigger) return;
+    const rect = trigger.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const r = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+    menu.style.setProperty("--menu-x", `${x}px`);
+    menu.style.setProperty("--menu-y", `${y}px`);
+    menu.style.setProperty("--menu-r", `${r}px`);
+  });
+}
+
+// Radial View Transitions dark/light theme toggle
+const toggleButtons = document.querySelectorAll("[data-theme-toggle]");
+const colorSchemeMeta = document.querySelector('meta[name="color-scheme"]');
+const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+const getStoredScheme = () => {
+  try {
+    const val = localStorage.getItem("color-scheme");
+    return val === "light" || val === "dark" ? val : null;
+  } catch {
+    return null;
+  }
+};
+
+const getSystemScheme = () => (darkQuery.matches ? "dark" : "light");
+
+const syncThemeDOM = (stored) => {
+  const effective = stored ?? getSystemScheme();
+  if (colorSchemeMeta) {
+    colorSchemeMeta.content = stored ?? "light dark";
+  }
+  document.documentElement.classList.toggle("dark", effective === "dark");
+  const label = effective === "dark" ? "Switch to light theme" : "Switch to dark theme";
+  toggleButtons.forEach((btn) => btn.setAttribute("aria-label", label));
+};
+
+syncThemeDOM(getStoredScheme());
+
+darkQuery.addEventListener("change", () => {
+  if (!getStoredScheme()) {
+    syncThemeDOM(null);
+  }
+});
+
+window.addEventListener("storage", (e) => {
+  if (e.key === "color-scheme") {
+    syncThemeDOM(getStoredScheme());
+  }
+});
+
+toggleButtons.forEach((btn) => {
+  btn.addEventListener("click", (event) => {
+    const currentStored = getStoredScheme();
+    const currentEffective = currentStored ?? getSystemScheme();
+    const target = currentEffective === "dark" ? "light" : "dark";
+    const nextStored = target === getSystemScheme() ? null : target;
+
+    try {
+      if (nextStored) {
+        localStorage.setItem("color-scheme", nextStored);
+      } else {
+        localStorage.removeItem("color-scheme");
+      }
+    } catch {}
+
+    const rect = btn.getBoundingClientRect();
+    const x = event.clientX || rect.left + rect.width / 2;
+    const y = event.clientY || rect.top + rect.height / 2;
+    const maxRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const root = document.documentElement;
+    root.style.setProperty("--vt-x", `${x}px`);
+    root.style.setProperty("--vt-y", `${y}px`);
+    root.style.setProperty("--vt-r", `${maxRadius}px`);
+
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || prefersReduced) {
+      syncThemeDOM(nextStored);
+      return;
+    }
+
+    document.startViewTransition(() => {
+      syncThemeDOM(nextStored);
+    });
+  });
+});
+
+// Reveal blog post top backdrop once the main cover image is scrolled past
+const postBackdrop = document.querySelector("[data-post-backdrop]");
+const postHeroImage = document.querySelector("[data-post-hero-image]");
+
+if (postBackdrop && postHeroImage) {
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      const scrolledPast = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+      postBackdrop.classList.toggle("is-visible", scrolledPast);
+    },
+    { threshold: 0 }
+  );
+  observer.observe(postHeroImage);
+} else if (postBackdrop) {
+  const onScroll = () => {
+    postBackdrop.classList.toggle("is-visible", window.scrollY > 120);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+}
+
+// PhotoSwipe lightbox for gallery images
+const galleryContainers = document.querySelectorAll("[data-pswp-gallery]");
+
+if (galleryContainers.length) {
+  Promise.all([
+    import("photoswipe/lightbox"),
+    import("photoswipe/style.css"),
+  ]).then(([{ default: PhotoSwipeLightbox }]) => {
+    const lightbox = new PhotoSwipeLightbox({
+      gallery: "[data-pswp-gallery]",
+      children: "a.gallery-link",
+      pswpModule: () => import("photoswipe"),
+    });
+
+    lightbox.addFilter("domItemData", (itemData, element) => {
+      const img = element.querySelector("img");
+      if (!img) return itemData;
+
+      const width = Number(img.getAttribute("width")) || img.naturalWidth;
+      const height = Number(img.getAttribute("height")) || img.naturalHeight;
+      if (width && height) {
+        itemData.width = width;
+        itemData.height = height;
+        itemData.w = width;
+        itemData.h = height;
+      }
+
+      const srcset = img.getAttribute("srcset");
+      if (srcset) {
+        const candidates = srcset
+          .split(",")
+          .map((part) => part.trim().split(/\s+/))
+          .filter(([url]) => url);
+        const largest = candidates[candidates.length - 1]?.[0];
+        if (largest) {
+          itemData.src = largest;
+          itemData.srcset = srcset;
+        }
+      } else if (img.currentSrc || img.src) {
+        itemData.src = img.currentSrc || img.src;
+      }
+
+      itemData.thumbCropped = true;
+      return itemData;
+    });
+
+    lightbox.on("uiRegister", () => {
+      lightbox.pswp.ui.registerElement({
+        name: "custom-caption",
+        order: 9,
+        isButton: false,
+        appendTo: "root",
+        html: "",
+        onInit: (el, pswp) => {
+          pswp.on("change", () => {
+            const slideEl = pswp.currSlide?.data?.element;
+            const caption =
+              slideEl?.closest("figure")?.querySelector("figcaption")?.textContent?.trim() || "";
+            el.textContent = caption;
+            el.hidden = !caption;
+          });
+        },
+      });
+    });
+
+    lightbox.init();
+  });
+}
