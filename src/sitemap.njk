@@ -5,12 +5,12 @@ layout: false
 ---
 <?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  {%- for item in collections.all %}
-    {%- if item.url and not item.data.draft and not item.data.eleventyExcludeFromSitemap %}
+  {%- for entry in collections.all | sitemapEntries(site) %}
   <url>
-    <loc>{{ item.url | htmlBaseUrl(site.url) }}</loc>
-    <lastmod>{{ (item.data.updated or item.date) | htmlDateString }}</lastmod>
-  </url>
+    <loc>{{ entry.loc }}</loc>
+    {%- if entry.lastmod %}
+    <lastmod>{{ entry.lastmod }}</lastmod>
     {%- endif %}
+  </url>
   {%- endfor %}
 </urlset>

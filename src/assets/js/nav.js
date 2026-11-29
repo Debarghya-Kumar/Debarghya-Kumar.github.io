@@ -1,8 +1,14 @@
+import { gsap } from "gsap";
+import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
+
+gsap.registerPlugin(ScrambleTextPlugin);
+
 // Responsive single-tree navigation
 const header = document.querySelector(".site-header");
 const inner = header?.querySelector(".header-inner");
 const menu = header?.querySelector("#site-menu");
 const menuList = header?.querySelector(".site-menu-list");
+let measureNav = null;
 
 if (header && inner && menu && menuList) {
   let isWide = false;
@@ -37,6 +43,7 @@ if (header && inner && menu && menuList) {
     });
   };
 
+  measureNav = measure;
   const ro = new ResizeObserver(measure);
   ro.observe(header);
   ro.observe(menuList);
@@ -79,6 +86,10 @@ const syncThemeDOM = (stored) => {
   const effective = stored ?? getSystemScheme();
   if (colorSchemeMeta) {
     colorSchemeMeta.content = stored ?? "light dark";
+  }
+  const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeColorMeta) {
+    themeColorMeta.content = effective === "dark" ? "#171717" : "#DEDEDE";
   }
   document.documentElement.classList.toggle("dark", effective === "dark");
   const label = effective === "dark" ? "Switch to light theme" : "Switch to dark theme";
@@ -160,72 +171,101 @@ if (postBackdrop && postHeroImage) {
   onScroll();
 }
 
-// PhotoSwipe lightbox for gallery images
-const galleryContainers = document.querySelectorAll("[data-pswp-gallery]");
+// PhotoSwipe lightbox for gallery, collage, and body images
+const collageLinks = document.querySelectorAll("[data-collage] a.gallery-link");
+const galleryLinks = document.querySelectorAll("[data-pswp-gallery] a.gallery-link:not(.prose-collage-item)");
 
-if (galleryContainers.length) {
+if (collageLinks.length || galleryLinks.length) {
   Promise.all([
     import("photoswipe/lightbox"),
     import("photoswipe/style.css"),
   ]).then(([{ default: PhotoSwipeLightbox }]) => {
-    const lightbox = new PhotoSwipeLightbox({
-      gallery: "[data-pswp-gallery]",
-      children: "a.gallery-link",
-      pswpModule: () => import("photoswipe"),
-    });
-
-    lightbox.addFilter("domItemData", (itemData, element) => {
-      const img = element.querySelector("img");
-      if (!img) return itemData;
-
-      const width = Number(img.getAttribute("width")) || img.naturalWidth;
-      const height = Number(img.getAttribute("height")) || img.naturalHeight;
-      if (width && height) {
-        itemData.width = width;
-        itemData.height = height;
-        itemData.w = width;
-        itemData.h = height;
-      }
-
-      const srcset = img.getAttribute("srcset");
-      if (srcset) {
-        const candidates = srcset
-          .split(",")
-          .map((part) => part.trim().split(/\s+/))
-          .filter(([url]) => url);
-        const largest = candidates[candidates.length - 1]?.[0];
-        if (largest) {
-          itemData.src = largest;
-          itemData.srcset = srcset;
-        }
-      } else if (img.currentSrc || img.src) {
-        itemData.src = img.currentSrc || img.src;
-      }
-
-      itemData.thumbCropped = true;
-      return itemData;
-    });
-
-    lightbox.on("uiRegister", () => {
-      lightbox.pswp.ui.registerElement({
-        name: "custom-caption",
-        order: 9,
-        isButton: false,
-        appendTo: "root",
-        html: "",
-        onInit: (el, pswp) => {
-          pswp.on("change", () => {
-            const slideEl = pswp.currSlide?.data?.element;
-            const caption =
-              slideEl?.closest("figure")?.querySelector("figcaption")?.textContent?.trim() || "";
-            el.textContent = caption;
-            el.hidden = !caption;
-          });
-        },
+    const createLightbox = (gallerySelector, childrenSelector) => {
+      const lightbox = new PhotoSwipeLightbox({
+        gallery: gallerySelector,
+        children: childrenSelector,
+        pswpModule: () => import("photoswipe"),
       });
-    });
 
-    lightbox.init();
+      lightbox.addFilter("domItemData", (itemData, element) => {
+        const img = element.querySelector("img");
+        if (!img) return itemData;
+
+        const width = Number(img.getAttribute("width")) || img.naturalWidth;
+        const height = Number(img.getAttribute("height")) || img.naturalHeight;
+        if (width && height) {
+          itemData.width = width;
+          itemData.height = height;
+          itemData.w = width;
+          itemData.h = height;
+        }
+
+        const srcset = img.getAttribute("srcset");
+        if (srcset) {
+          const candidates = srcset
+            .split(",")
+            .map((part) => part.trim().split(/\s+/))
+            .filter(([url]) => url);
+          const largest = candidates[candidates.length - 1]?.[0];
+          if (largest) {
+            itemData.src = largest;
+            itemData.srcset = srcset;
+          }
+        } else if (img.currentSrc || img.src) {
+          itemData.src = img.currentSrc || img.src;
+        }
+
+        itemData.thumbCropped = true;
+        return itemData;
+      });
+
+      lightbox.addFilter("thumbBounds", (thumbBounds, itemData) => {
+        const el = itemData.element;
+        if (!el) return thumbBounds;
+        const rect = el.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) {
+          const overflowTile = el.closest("[data-collage]")?.querySelector("[data-collage-overflow]");
+          if (overflowTile) {
+            const r = overflowTile.getBoundingClientRect();
+            if (r.width > 0 && r.height > 0) {
+              return { x: r.left, y: r.top + window.scrollY, w: r.width };
+            }
+          }
+          return undefined;
+        }
+        return thumbBounds;
+      });
+
+      lightbox.on("uiRegister", () => {
+        lightbox.pswp.ui.registerElement({
+          name: "custom-caption",
+          order: 9,
+          isButton: false,
+          appendTo: "root",
+          html: "",
+          onInit: (el, pswp) => {
+            pswp.on("change", () => {
+              const slideEl = pswp.currSlide?.data?.element;
+              const caption =
+                slideEl?.closest("figure")?.querySelector("figcaption")?.textContent?.trim() ||
+                slideEl?.dataset?.pswpCaption?.trim() ||
+                "";
+              el.textContent = caption;
+              el.hidden = !caption;
+            });
+          },
+        });
+      });
+
+      lightbox.init();
+    };
+
+    if (collageLinks.length) {
+      createLightbox("[data-collage]", "a.gallery-link");
+    }
+    if (galleryLinks.length) {
+      createLightbox("[data-pswp-gallery]", "a.gallery-link:not(.prose-collage-item)");
+    }
   });
 }
 
@@ -281,4 +321,122 @@ document.addEventListener("click", async (event) => {
   } catch {
     // Ignore clipboard rejection in restricted contexts
   }
+});
+
+// Reveal site only after stylesheets, fonts, layout, and images have finished loading
+const waitForImage = (img) => {
+  if (img.closest("[hidden]")) {
+    return Promise.resolve();
+  }
+  if (img.loading === "lazy") {
+    img.loading = "eager";
+  }
+  if (img.complete) {
+    return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+  }
+  return new Promise((resolve) => {
+    const done = () => {
+      if (img.decode) {
+        img.decode().catch(() => {}).finally(resolve);
+      } else {
+        resolve();
+      }
+    };
+    img.addEventListener("load", done, { once: true });
+    img.addEventListener("error", resolve, { once: true });
+  });
+};
+
+const finishReveal = () => {
+  const root = document.documentElement;
+  if (window.__siteRevealFallback) {
+    clearTimeout(window.__siteRevealFallback);
+  }
+  if (measureNav) {
+    measureNav();
+  }
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      root.classList.remove("is-loading");
+      const preloader = document.querySelector("[data-site-preloader]");
+      if (preloader) {
+        const hide = () => {
+          preloader.hidden = true;
+        };
+        preloader.addEventListener("transitionend", hide, { once: true });
+        window.setTimeout(hide, 350);
+      }
+    });
+  });
+};
+
+const revealAfterFullLoad = async () => {
+  if (!document.documentElement.classList.contains("is-loading")) return;
+
+  const waitForWindowLoad =
+    document.readyState === "complete"
+      ? Promise.resolve()
+      : new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
+
+  const waitForFonts = () => (document.fonts?.ready ? document.fonts.ready.catch(() => {}) : Promise.resolve());
+  const imagesReady = Promise.all(Array.from(document.querySelectorAll("img"), waitForImage));
+  const timeout = new Promise((resolve) => window.setTimeout(resolve, 2200));
+
+  await Promise.race([
+    waitForWindowLoad.then(() => Promise.all([waitForFonts(), imagesReady])),
+    timeout,
+  ]);
+
+  finishReveal();
+};
+
+revealAfterFullLoad();
+
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) {
+    finishReveal();
+  }
+});
+
+// GSAP ScrambleText on nav link hover
+const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const navLinks = document.querySelectorAll(".site-nav-link");
+
+const scrambleNavLink = (link) => {
+  if (reducedMotionQuery.matches) return;
+  const originalText = link.dataset.scrambleText;
+  if (!originalText) return;
+
+  gsap.to(link, {
+    duration: 0.42,
+    ease: "none",
+    overwrite: "auto",
+    scrambleText: {
+      text: originalText,
+      chars: "upperAndLowerCase",
+      speed: 0.5,
+      revealDelay: 0.05,
+      tweenLength: false,
+    },
+  });
+};
+
+navLinks.forEach((link) => {
+  const originalText = link.textContent?.trim();
+  if (!originalText) return;
+  link.dataset.scrambleText = originalText;
+  if (!link.hasAttribute("aria-label")) {
+    link.setAttribute("aria-label", originalText);
+  }
+
+  link.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "touch") return;
+    scrambleNavLink(link);
+  });
+
+  link.addEventListener("focus", () => {
+    if (link.matches(":focus-visible")) {
+      scrambleNavLink(link);
+    }
+  });
 });

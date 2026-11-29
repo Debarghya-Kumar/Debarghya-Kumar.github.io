@@ -1,8 +1,21 @@
 {
   "title": "Debarghya Kumar",
+  "name": "Debarghya Kumar",
+  "shortName": "Debarghya",
   "author": "Debarghya Kumar",
-  "description": "Personal website, projects, resume, and writing by Debarghya Kumar.",
+  "jobTitle": "Software Engineer & Builder",
+  "defaultTitle": "Debarghya Kumar | Software Engineer",
+  "description": "Personal portfolio of Debarghya Kumar, featuring software development projects, technical articles, and experience.",
   "url": "https://debarghya.me",
+  "language": "en",
+  "locale": "en_IN",
+  "defaultThemeColor": "#DEDEDE",
+  "darkThemeColor": "#171717",
+  "defaultOgImage": "/assets/images/og-image.png",
+  "defaultOgImageAlt": "Debarghya Kumar portfolio and blog preview card",
+  "social": {
+    "github": "https://github.com/Debarghya-Kumar"
+  },
   "socials": [
     { "label": "GitHub", "url": "https://github.com/Debarghya-Kumar", "icon": "github" },
     { "label": "LinkedIn", "url": "https://linkedin.com", "icon": "linkedin" },

@@ -2,13 +2,15 @@
 layout: base.njk
 ---
 <section class="space-y-10">
-  <header class="space-y-3">
-    <h1 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{{ title }}</h1>
-    {% if description %}
-      <p class="text-muted">{{ description }}</p>
-    {% endif %}
+  <header class="space-y-4 border-b border-line pb-8">
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
+      <h1 class="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">{{ title }}</h1>
+      {% if description %}
+        <p class="text-sm text-muted sm:text-end">{{ description }}</p>
+      {% endif %}
+    </div>
     {% if content %}
-      <div class="prose-content text-ink/90">
+      <div class="prose-content text-ink/90" data-pswp-gallery>
         {{ content | safe }}
       </div>
     {% endif %}

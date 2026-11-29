@@ -331,6 +331,29 @@ content:
         label: Tags
         type: string
         list: true
+      - name: updated
+        label: Last Modified Date
+        type: date
+      - name: seo
+        label: SEO Overrides
+        type: object
+        fields:
+          - name: title
+            label: SEO Title Override
+            type: string
+          - name: description
+            label: SEO Description Override
+            type: text
+          - name: image
+            label: Social Share Image Override
+            type: image
+          - name: canonical
+            label: Canonical URL Override
+            type: string
+          - name: index
+            label: Allow Indexing
+            type: boolean
+            default: true
       - name: body
         label: Content
         type: rich-text
@@ -345,15 +368,39 @@ content:
         label: Site Name
         type: string
         required: true
+      - name: name
+        label: Legal / Full Site Name
+        type: string
+      - name: shortName
+        label: Short Name (Web App)
+        type: string
       - name: author
         label: Author Name
         type: string
         required: true
+      - name: jobTitle
+        label: Job Title (Schema.org)
+        type: string
+      - name: defaultTitle
+        label: Default Homepage Title
+        type: string
       - name: description
         label: Default Site Description
         type: text
       - name: url
         label: Site URL
+        type: string
+      - name: language
+        label: Language Code
+        type: string
+      - name: locale
+        label: Open Graph Locale
+        type: string
+      - name: defaultThemeColor
+        label: Default Theme Color
+        type: string
+      - name: defaultOgImage
+        label: Default Social Share Image
         type: string
       - name: nav
         label: Navigation Links

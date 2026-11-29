@@ -1,0 +1,31 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+layout: false
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>{{ site.name or site.title }}</title>
+    <link>{{ '/' | absoluteSiteUrl(site.url) }}</link>
+    <atom:link href="{{ '/feed.xml' | absoluteSiteUrl(site.url) }}" rel="self" type="application/rss+xml" />
+    <description>{{ site.description }}</description>
+    <language>{{ site.language or "en" }}</language>
+    {%- if collections.posts and collections.posts.length %}
+    <lastBuildDate>{{ collections.posts | getNewestCollectionItemDate | dateToRfc822 }}</lastBuildDate>
+    {%- endif %}
+    {%- for post in collections.posts %}
+      {%- set postUrl = post.url | absoluteSiteUrl(site.url) %}
+      {%- set siteBaseUrl = '/' | absoluteSiteUrl(site.url) %}
+    <item>
+      <title>{{ post.data.title }}</title>
+      <link>{{ postUrl }}</link>
+      <guid isPermaLink="true">{{ postUrl }}</guid>
+      <pubDate>{{ post.date | dateToRfc822 }}</pubDate>
+      <dc:creator>{{ post.data.author or site.author }}</dc:creator>
+      <description>{{ post.data.description or site.description }}</description>
+      <content:encoded>{{ post.content | renderTransforms(post.data.page, siteBaseUrl) }}</content:encoded>
+    </item>
+    {%- endfor %}
+  </channel>
+</rss>

@@ -1,4 +1,5 @@
 {
   "layout": "project.njk",
-  "permalink": "/projects/{{ page.fileSlug }}/"
+  "permalink": "/projects/{{ page.fileSlug }}/",
+  "schemaType": "CreativeWork"
 }

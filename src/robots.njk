@@ -6,4 +6,4 @@ layout: false
 User-agent: *
 Allow: /
 
-Sitemap: {{ '/sitemap.xml' | htmlBaseUrl(site.url) }}
+Sitemap: {{ '/sitemap.xml' | absoluteSiteUrl(site.url) }}

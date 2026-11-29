@@ -1,0 +1,26 @@
+---
+permalink: /public/site.webmanifest
+eleventyExcludeFromCollections: true
+layout: false
+---
+{
+  "name": {{ (site.name or site.title) | dump | safe }},
+  "short_name": {{ (site.shortName or site.title) | dump | safe }},
+  "description": {{ site.description | dump | safe }},
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": {{ (site.darkThemeColor or "#171717") | dump | safe }},
+  "theme_color": {{ (site.defaultThemeColor or "#DEDEDE") | dump | safe }},
+  "icons": [
+    {
+      "src": "/assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

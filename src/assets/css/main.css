@@ -475,7 +475,7 @@
     text-align: justify;
     hyphens: auto;
 
-    > :where(p:not(:has(> picture:only-child, > img:only-child)), h1, h2, h3, h4, ul, ol, blockquote, hr) {
+    > :where(p:not(:has(> picture:only-child, > img:only-child, > .prose-image-link:only-child)), h1, h2, h3, h4, ul, ol, blockquote, hr) {
       inline-size: 100%;
       max-inline-size: var(--prose-measure);
       margin-inline: auto;
@@ -585,11 +585,6 @@
     hyphens: none;
   }
 
-  .code-block > pre {
-    margin-block: 0;
-    padding-inline-end: 3rem;
-  }
-
   code:not(pre code) {
     padding: 0.125rem 0.375rem;
     border: 1px solid var(--site-border);
@@ -625,6 +620,29 @@
     border-block-end: 2px solid var(--site-border-strong);
   }
 
+  a.prose-image-link {
+    display: block;
+    margin-block: 2em;
+    border-radius: 2px;
+    text-decoration: none;
+    cursor: zoom-in;
+    overflow: hidden;
+
+    picture {
+      margin-block: 0;
+    }
+
+    img {
+      transition: transform 300ms ease;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &:hover img {
+        transform: scale(1.015);
+      }
+    }
+  }
+
   picture, img {
     display: block;
     inline-size: 100%;
@@ -648,6 +666,11 @@
   position: relative;
   inline-size: 100%;
   margin-block: 1.75em;
+
+  > pre {
+    margin-block: 0;
+    padding-inline-end: 3rem;
+  }
 }
 
 .code-copy-btn {
@@ -778,6 +801,124 @@ pre[class*="language-"] {
     background: var(--syntax-highlight-bg);
     border-inline-start-color: var(--site-accent);
   }
+}
+
+.gallery-link > picture {
+  display: block;
+  inline-size: 100%;
+}
+
+/* Facebook-style grouped inline image collage */
+.prose-collage {
+  display: grid;
+  gap: 0.25rem;
+  inline-size: 100%;
+  margin-block: 2em;
+  border-radius: 2px;
+  overflow: hidden;
+
+  &[data-collage-count="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    > .prose-collage-item {
+      aspect-ratio: 4 / 3;
+      max-block-size: 400px;
+    }
+  }
+
+  &[data-collage-count="3"] {
+    grid-template-columns: 1.5fr 1fr;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    block-size: clamp(230px, 50vw, 400px);
+
+    > .prose-collage-item:first-child {
+      grid-row: span 2;
+    }
+  }
+
+  &[data-collage-count="4"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    block-size: clamp(240px, 54vw, 400px);
+  }
+
+  &[data-collage-count="5"] {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: 1.2fr 1fr;
+    block-size: clamp(260px, 56vw, 400px);
+
+    > .prose-collage-item:nth-child(1),
+    > .prose-collage-item:nth-child(2) {
+      grid-column: span 3;
+    }
+
+    > .prose-collage-item:nth-child(3),
+    > .prose-collage-item:nth-child(4),
+    > .prose-collage-item:nth-child(5) {
+      grid-column: span 2;
+    }
+  }
+}
+
+.prose-content .prose-collage-item,
+.prose-collage-item {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 0;
+  overflow: hidden;
+  border-radius: 2px;
+  border: 1px solid var(--site-border);
+  background: var(--site-surface);
+  text-decoration: none;
+  cursor: zoom-in;
+
+  &[hidden] {
+    display: none;
+  }
+
+  picture,
+  img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    max-block-size: none;
+    margin-block: 0;
+    object-fit: cover;
+    border-radius: 0;
+  }
+
+  img {
+    transition: transform 300ms ease;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:hover img {
+      transform: scale(1.03);
+    }
+  }
+}
+
+.prose-collage-more {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(23, 23, 23, 0.62);
+  color: var(--palette-light-gray);
+  font-size: clamp(1.125rem, 3vw, 1.5rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  pointer-events: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.prose-collage-item:hover .prose-collage-more,
+.prose-collage-item:focus-visible .prose-collage-more {
+  background: rgba(23, 23, 23, 0.48);
+  color: var(--palette-orange);
 }
 
 .gallery-frame picture,

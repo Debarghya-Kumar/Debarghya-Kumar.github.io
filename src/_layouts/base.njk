@@ -1,11 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ site.language or 'en' }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <script>
     (function () {
+      var root = document.documentElement;
+      root.classList.add("is-loading");
       var stored = null;
       try {
         stored = localStorage.getItem("color-scheme");
@@ -15,23 +17,110 @@
         meta.content = stored;
       }
       var isDark = stored === "dark" || (stored !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-      document.documentElement.classList.toggle("dark", isDark);
+      root.classList.toggle("dark", isDark);
+      window.__siteRevealFallback = window.setTimeout(function () {
+        root.classList.remove("is-loading");
+      }, 2800);
     })();
   </script>
-  <title>{% if title %}{{ title }} | {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
-  <meta name="description" content="{{ description or site.description }}">
-  {% if site.url and page.url %}
-    <link rel="canonical" href="{{ page.url | htmlBaseUrl(site.url) }}">
-  {% endif %}
-  {% if site.url %}
-    <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | htmlBaseUrl(site.url) }}">
-  {% else %}
-    <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="/feed.xml">
-  {% endif %}
+  <style>
+    html {
+      background-color: #DEDEDE;
+      color: #171717;
+    }
+    html.dark {
+      background-color: #171717;
+      color: #DEDEDE;
+    }
+    @media (forced-colors: active) {
+      html,
+      html.dark {
+        background-color: Canvas;
+        color: CanvasText;
+      }
+    }
+    html.is-loading body {
+      overflow: hidden;
+    }
+    html.is-loading body > :not(.site-preloader) {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    html:not(.is-loading) .site-preloader {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    body > :not(.site-preloader) {
+      transition: opacity 280ms ease;
+    }
+    .site-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      display: grid;
+      place-items: center;
+      background-color: inherit;
+      transition: opacity 260ms ease, visibility 260ms ease;
+    }
+    .site-preloader[hidden] {
+      display: none;
+    }
+    .site-preloader-mark {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .site-preloader-dot {
+      width: 0.625rem;
+      height: 0.625rem;
+      border-radius: 1px;
+      background-color: #F25623;
+    }
+    .site-preloader-bar {
+      position: relative;
+      width: 5.5rem;
+      height: 2px;
+      overflow: hidden;
+      background-color: rgba(77, 77, 77, 0.35);
+    }
+    .site-preloader-bar > span {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: -45%;
+      width: 45%;
+      background-color: #F25623;
+      animation: site-loader-slide 1.05s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    @keyframes site-loader-slide {
+      from { left: -45%; }
+      to { left: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .site-preloader,
+      body > :not(.site-preloader) {
+        transition: none;
+      }
+      .site-preloader-bar > span {
+        animation: none;
+        left: 0;
+        width: 100%;
+      }
+    }
+  </style>
+  {% include "components/seo.njk" %}
   <link rel="stylesheet" href="/assets/css/main.css">
   <script type="module" src="/assets/js/nav.js"></script>
 </head>
 <body class="relative min-h-dvh bg-canvas font-mono text-sm text-ink antialiased flex flex-col">
+  <div class="site-preloader" data-site-preloader aria-hidden="true">
+    <div class="site-preloader-mark">
+      <span class="site-preloader-dot"></span>
+      <span class="site-preloader-bar"><span></span></span>
+    </div>
+  </div>
   {% include "header.njk" %}
 
   <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-14 sm:px-6 sm:py-20">

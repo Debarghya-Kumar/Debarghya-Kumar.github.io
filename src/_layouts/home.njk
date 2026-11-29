@@ -13,7 +13,7 @@ layout: base.njk
       </div>
 
       {% if content %}
-        <div class="prose-content text-ink/90">
+        <div class="prose-content text-ink/90" data-pswp-gallery>
           {{ content | safe }}
         </div>
       {% endif %}
@@ -32,15 +32,23 @@ layout: base.njk
     </div>
 
     {% if hero_image %}
-      <div class="overflow-hidden rounded-[2px] border border-line-strong">
-        <img
-          src="{{ hero_image }}"
-          alt="{{ hero_image_alt or title }}"
-          class="aspect-[4/3] max-h-[400px] w-full rounded-[2px] object-cover"
-          sizes="(max-width: 768px) 100vw, 360px"
-          loading="eager"
-          fetchpriority="high"
+      <div class="gallery-frame aspect-[4/3] max-h-[400px] overflow-hidden rounded-[2px] border border-line-strong bg-surface" data-pswp-gallery>
+        <a
+          href="{{ hero_image }}"
+          data-cropped="true"
+          {% if hero_image_alt %}data-pswp-caption="{{ hero_image_alt }}"{% endif %}
+          class="gallery-link block size-full cursor-zoom-in"
+          aria-label="Open {{ hero_image_alt or title }} in lightbox"
         >
+          <img
+            src="{{ hero_image }}"
+            alt="{{ hero_image_alt or title }}"
+            class="motion-safe:transition-transform motion-safe:duration-300 motion-safe:hover:scale-[1.02]"
+            sizes="(max-width: 768px) 100vw, 360px"
+            loading="eager"
+            fetchpriority="high"
+          >
+        </a>
       </div>
     {% endif %}
   </section>
@@ -82,11 +90,12 @@ layout: base.njk
       </div>
       <ul class="divide-y divide-line">
         {% for post in collections.posts.slice(0, 5) %}
-          <li class="py-4 first:pt-0 last:pb-0">
-            <article class="group relative flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-              <h3 class="text-sm font-medium text-ink dark:group-hover:text-accent">
-                <a class="after:absolute after:inset-0 group-hover:underline decoration-accent underline-offset-4" href="{{ post.url }}">{{ post.data.title }}</a>
-              </h3>
+          <li>
+            <a
+              href="{{ post.url }}"
+              class="group -mx-3 flex flex-col gap-1 rounded-[2px] px-3 py-4 transition-colors hover:bg-surface sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+            >
+              <h3 class="min-w-0 text-sm font-medium text-ink group-hover:underline decoration-accent underline-offset-4 dark:group-hover:text-accent">{{ post.data.title }}</h3>
               <div class="flex shrink-0 items-center gap-3 text-xs text-muted">
                 {% if post.date %}
                   <time datetime="{{ post.date | htmlDateString }}">
@@ -95,7 +104,7 @@ layout: base.njk
                 {% endif %}
                 {% feather "arrow-up-right", "size-3.5 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" %}
               </div>
-            </article>
+            </a>
           </li>
         {% endfor %}
       </ul>
@@ -114,11 +123,12 @@ layout: base.njk
       </div>
       <ul class="divide-y divide-line">
         {% for project in collections.projects.slice(0, 5) %}
-          <li class="py-4 first:pt-0 last:pb-0">
-            <article class="group relative flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-              <h3 class="text-sm font-medium text-ink dark:group-hover:text-accent">
-                <a class="after:absolute after:inset-0 group-hover:underline decoration-accent underline-offset-4" href="{{ project.url }}">{{ project.data.title }}</a>
-              </h3>
+          <li>
+            <a
+              href="{{ project.url }}"
+              class="group -mx-3 flex flex-col gap-1 rounded-[2px] px-3 py-4 transition-colors hover:bg-surface sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+            >
+              <h3 class="min-w-0 text-sm font-medium text-ink group-hover:underline decoration-accent underline-offset-4 dark:group-hover:text-accent">{{ project.data.title }}</h3>
               <div class="flex shrink-0 items-center gap-3 text-xs text-muted">
                 {% if project.date %}
                   <time datetime="{{ project.date | htmlDateString }}">
@@ -127,7 +137,7 @@ layout: base.njk
                 {% endif %}
                 {% feather "arrow-up-right", "size-3.5 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" %}
               </div>
-            </article>
+            </a>
           </li>
         {% endfor %}
       </ul>
