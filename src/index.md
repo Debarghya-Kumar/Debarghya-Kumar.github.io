@@ -2,22 +2,21 @@
 title: Welcome
 subtitle: Software Engineer & Builder
 description: Personal website, projects, resume, and blog of Debarghya Kumar.
-hero_image: https://images.unsplash.com/photo-1620919113496-a03e975cb2a7?auto=format&fit=crop&w=1200&q=80
+hero_image: /uploads/WhatsApp Image 2026-11-29 at 22.48.20.jpeg
 hero_image_alt: Minimalist architectural surface from Unsplash
 cta_label: View Projects
 cta_url: /projects/
 languages_heading: Languages
 languages:
-  - TypeScript
-  - JavaScript
   - Python
-  - Go
-  - Rust
-  - C++
+  - PHP
+  - ABAP
+  - C
   - SQL
   - HTML
   - CSS
-  - Shell
+  - Bash
+  - JavaScript
 blog_heading: Blog
 blog_cta: All posts
 blog_cta_url: /blog/
@@ -28,6 +27,6 @@ gallery_heading: Gallery
 gallery_cta: View gallery
 gallery_cta_url: /gallery/
 ---
-Hi, I'm Debarghya Kumar. This site is built with Eleventy, Nunjucks, Markdown, Tailwind CSS, and Pages CMS.
+Hi, I'm Debarghya Kumar a software developer who treats code like craft and photography like a second language. Whether I'm architecting Java and Cloud solutions or Prototyping sleek interface, I focus on precision, performance, and aesthetics.
 
-Edit this page, upload images, and publish new projects or blog posts directly from Pages CMS.
+Stick around to check out what I've been building, explore snapshots from my lens, and read my thoughts on tech and creativity.
