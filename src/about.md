@@ -1,7 +1,6 @@
 ---
 title: About
-description: Debarghya Kumar -- Full-Stack & Cloud Developer specializing in
-  Java, Spring Boot, React, AWS, and SAP ABAP.
+description: Full-Stack & Cloud Developer
 avatar_alt: Portrait of Debarghya Kumar,  Full-Stack and Cloud Developer
 ---
 I’m **Debarghya Kumar**, a Full-Stack and Cloud Developer based in West Bengal, India. I build scalable web applications, serverless cloud pipelines, and enterprise-ready software—combining clean backend architecture with responsive user interfaces.
