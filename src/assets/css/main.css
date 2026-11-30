@@ -25,9 +25,10 @@
     --palette-orange: #F25623;
     --palette-dark-gray: #4D4D4D;
     --palette-light-gray: #DEDEDE;
+    --palette-paper: #F4F0E6;
 
-    --site-bg: var(--palette-light-gray);
-    --site-surface: color-mix(in srgb, var(--palette-light-gray) 90%, white);
+    --site-bg: var(--palette-paper);
+    --site-surface: color-mix(in srgb, var(--palette-paper) 55%, white);
     --site-fg: var(--palette-black);
     --site-fg-muted: var(--palette-dark-gray);
     --site-border: color-mix(in srgb, var(--palette-dark-gray) 32%, transparent);
@@ -103,6 +104,18 @@
     text-align: start;
     overflow-wrap: break-word;
     font-feature-settings: "ss01" on, "zero" on;
+  }
+
+  :root:not(.dark) body {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256' viewBox='0 0 256 256'%3E%3Cfilter id='p' filterUnits='userSpaceOnUse' x='0' y='0' width='256' height='256' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch' seed='7'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.42 0 0 0 0 0.36 0 0 0 0 0.27 0.055 0 0 0 0'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23p)'/%3E%3Cg fill='%23594e3f'%3E%3Ccircle cx='28' cy='42' r='.75' opacity='.09'/%3E%3Ccircle cx='94' cy='19' r='.55' opacity='.07'/%3E%3Ccircle cx='163' cy='58' r='.85' opacity='.08'/%3E%3Ccircle cx='221' cy='31' r='.6' opacity='.06'/%3E%3Ccircle cx='51' cy='112' r='.65' opacity='.08'/%3E%3Ccircle cx='134' cy='96' r='.9' opacity='.07'/%3E%3Ccircle cx='197' cy='118' r='.5' opacity='.09'/%3E%3Ccircle cx='18' cy='168' r='.8' opacity='.07'/%3E%3Ccircle cx='78' cy='189' r='.55' opacity='.08'/%3E%3Ccircle cx='149' cy='154' r='.7' opacity='.06'/%3E%3Ccircle cx='236' cy='172' r='.85' opacity='.08'/%3E%3Ccircle cx='44' cy='229' r='.6' opacity='.07'/%3E%3Ccircle cx='116' cy='241' r='.95' opacity='.07'/%3E%3Ccircle cx='184' cy='214' r='.65' opacity='.09'/%3E%3Ccircle cx='212' cy='244' r='.55' opacity='.06'/%3E%3C/g%3E%3Cg fill='%234d4d4d'%3E%3Cellipse cx='73' cy='76' rx='1.1' ry='.45' transform='rotate(-24 73 76)' opacity='.07'/%3E%3Cellipse cx='182' cy='87' rx='.9' ry='.4' transform='rotate(32 182 87)' opacity='.06'/%3E%3Cellipse cx='106' cy='203' rx='1.2' ry='.4' transform='rotate(18 106 203)' opacity='.06'/%3E%3Ccircle cx='169' cy='128' r='.5' opacity='.08'/%3E%3Ccircle cx='238' cy='92' r='.6' opacity='.07'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 256px 256px;
+  }
+
+  @media (forced-colors: active) {
+    :root:not(.dark) body {
+      background-image: none;
+    }
   }
 
   h1, h2, h3, h4 {
@@ -480,6 +493,10 @@
       max-inline-size: var(--prose-measure);
       margin-inline: auto;
     }
+  }
+
+  &.prose-full {
+    --prose-measure: 100%;
   }
 
   > * + * {
