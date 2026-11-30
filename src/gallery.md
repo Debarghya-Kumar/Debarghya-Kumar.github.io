@@ -1,24 +1,26 @@
 ---
 title: Gallery
-description: Pictures and visual notes.
+description: Moments captured between lines of code.
 empty_text: No pictures added yet.
 items:
-  - image: https://images.unsplash.com/photo-1620919113496-a03e975cb2a7?auto=format&fit=crop&w=1000&q=80
-    alt: Minimalist frame one
-    caption: Study 01
-  - image: https://images.unsplash.com/photo-1604999565976-8913ad2ddb7c?auto=format&fit=crop&w=1000&q=80
-    alt: Minimalist frame two
-    caption: Study 02
-  - image: https://images.unsplash.com/photo-1540206351-d6465b3ac5c1?auto=format&fit=crop&w=1000&q=80
-    alt: Minimalist frame three
-    caption: Study 03
-  - image: https://images.unsplash.com/photo-1622890806166-111d7f6c7c97?auto=format&fit=crop&w=1000&q=80
-    alt: Minimalist frame four
-    caption: Study 04
-  - image: https://images.unsplash.com/photo-1590523277543-a94d2e4eb00b?auto=format&fit=crop&w=1000&q=80
-    alt: Minimalist frame five
-    caption: Study 05
-  - image: https://images.unsplash.com/photo-1575424909138-46b05e5919ec?auto=format&fit=crop&w=1000&q=80
-    alt: Minimalist frame six
-    caption: Study 06
+  - image: /uploads/DSC_0251.JPG
+    alt: Snow-capped mountain range under a clear blue sky above hillside trees.
+    caption: Crisp mountain morning.
+  - image: /uploads/DSC_0389.JPG
+    alt: Open yellow-green field with a transmission tower and distant hazy hills.
+    caption: Quiet fields, distant hills.
+  - image: /uploads/DSC_0055.JPG
+    alt: >-
+      Cluster of vibrant blue-purple Agapanthus flowers blooming against a
+      yellow wall.
+    caption: Roadside bloom.
+  - image: /uploads/DSC_0099.JPG
+    alt: Colorful traditional hand-painted masks hanging on a yellow wall.
+    caption: Faces of the hills.
+  - image: /uploads/DSC_0152.JPG
+    alt: Warm morning sunlight filtering through a misty forest of tall trees.
+    caption: First light through the trees.
+  - image: /uploads/DSC_0278.JPG
+    alt: Distant snow-capped peaks rising above a dense sea of white clouds.
+    caption: Above the cloudline.
 ---
