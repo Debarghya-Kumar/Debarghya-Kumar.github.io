@@ -24,7 +24,20 @@ education:
 skills_heading: Skills
 skills:
   - "JavaScript "
-  - Node.js
-  - Eleventy & Tailwind CSS
+  - PHP
+  - Java
+  - Python3
+  - AWS
+  - "HTML5 + CSS "
+  - SAP (ABAP)
+  - MYSQL
+  - Oracle Database
+  - Networking
+  - Machine Learning
+  - Tailwind CSS
+  - Unix & Shell Scripting
+  - Spring Boot
+  - React
+  - NumPy & Pandas
 ---
 Additional resume notes or certifications can go here.
