@@ -4,11 +4,12 @@ description: Experience, education, and skills of Debarghya Kumar.
 summary: Building scalable web apps and serverless cloud pipelines.
 experience_heading: Experience & Training
 experience:
-  - role: Software Engineer
-    company: Example Corp
-    period: 2024 – Present
-    highlights: Designed and shipped web applications with modern frontend and
-      backend tooling.
+  - role: AWS Cloud Computing Intern
+    company: Techno Billion AI
+    period: July-2025  -  December-2025
+    highlights: Completed a six-month industrial training program in Cloud Computing
+      with AWS. Designed and deployed a serverless Real-Time Weather Data
+      Pipeline using AWS Lambda, DynamoDB, API Gateway, EventBridge, and IAM.
 education_heading: Education
 education:
   - degree: BCA (Honours)
@@ -22,7 +23,7 @@ education:
     period: 2020 - 2021
 skills_heading: Skills
 skills:
-  - JavaScript / TypeScript
+  - "JavaScript "
   - Node.js
   - Eleventy & Tailwind CSS
 ---
