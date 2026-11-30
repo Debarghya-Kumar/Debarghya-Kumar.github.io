@@ -247,8 +247,10 @@ content:
     view:
       fields: [title, date, featured]
       primary: title
-      sort: date
-      order: desc
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
     fields:
       - name: title
         label: Project Title
@@ -300,8 +302,10 @@ content:
     view:
       fields: [title, date, draft]
       primary: title
-      sort: date
-      order: desc
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
     fields:
       - name: title
         label: Post Title
