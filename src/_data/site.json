@@ -10,27 +10,53 @@
   "language": "en",
   "locale": "en_IN",
   "defaultThemeColor": "#DEDEDE",
-  "darkThemeColor": "#171717",
   "defaultOgImage": "/assets/images/og-image.png",
-  "defaultOgImageAlt": "Debarghya Kumar portfolio and blog preview card",
-  "social": {
-    "github": "https://github.com/Debarghya-Kumar"
-  },
-  "socials": [
-    { "label": "GitHub", "url": "https://github.com/Debarghya-Kumar", "icon": "github" },
-    { "label": "LinkedIn", "url": "https://linkedin.com", "icon": "linkedin" },
-    { "label": "X / Twitter", "url": "https://x.com", "icon": "twitter" },
-    { "label": "Instagram", "url": "https://instagram.com", "icon": "instagram" },
-    { "label": "YouTube", "url": "https://youtube.com", "icon": "youtube" },
-    { "label": "CodePen", "url": "https://codepen.io", "icon": "codepen" },
-    { "label": "Email", "url": "mailto:hello@debarghya.me", "icon": "mail" }
-  ],
   "nav": [
-    { "label": "Home", "url": "/" },
-    { "label": "About", "url": "/about/" },
-    { "label": "Resume", "url": "/resume/" },
-    { "label": "Projects", "url": "/projects/" },
-    { "label": "Gallery", "url": "/gallery/" },
-    { "label": "Blog", "url": "/blog/" }
+    {
+      "label": "Home",
+      "url": "/"
+    },
+    {
+      "label": "About",
+      "url": "/about/"
+    },
+    {
+      "label": "Resume",
+      "url": "/resume/"
+    },
+    {
+      "label": "Projects",
+      "url": "/projects/"
+    },
+    {
+      "label": "Gallery",
+      "url": "/gallery/"
+    },
+    {
+      "label": "Blog",
+      "url": "/blog/"
+    }
+  ],
+  "socials": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Debarghya-Kumar",
+      "icon": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/debarghya-kumar/",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/debarghyakumar2019/",
+      "icon": "instagram"
+    },
+    {
+      "label": "Email",
+      "url": "mailto:debarghyakumar2019@gmail.com",
+      "icon": "mail"
+    }
   ]
 }
